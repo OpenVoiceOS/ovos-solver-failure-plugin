@@ -1,0 +1,52 @@
+# Use in a persona
+
+<!-- agent-hint
+covers: how ovos-persona calls the engine as a handler
+source: ovos_solver_failure_plugin/__init__.py, pyproject.toml
+generated: no
+verify: python3 docs/check_examples.py
+see: docs/languages.md, docs/python.md
+-->
+
+This page shows how to put the engine at the end of a persona, and when the persona reaches it. The persona logic is in [ovos-persona](https://github.com/OpenVoiceOS/ovos-persona), version 0.8.0a1 or higher.
+
+## Example
+
+```json
+{
+  "name": "OldSchoolBot",
+  "handlers": ["ovos-chat-openai-plugin", "ovos-solver-failure-plugin"],
+  "ovos-chat-openai-plugin": {"key": "sk-..."}
+}
+```
+
+Save the file in `~/.config/ovos_persona/` with a name that ends in `.json`. To read persona files from another folder, set `personas_path` under `intents.persona` in `mycroft.conf`.
+
+## How the persona reaches the engine
+
+```mermaid
+flowchart TD
+    Q[Question] --> H[Handlers before the last one, in order]
+    H -->|first answer| R[Reply]
+    H -->|no answer or error| F[ovos-solver-failure-plugin]
+    F -->|line from no_brain.dialog, or 404| R
+```
+
+1. The persona tries the plugins of `handlers` in the order of the list. The key `solvers` is an alias of `handlers`.
+2. When a handler gives no answer or raises an error, the persona tries the next one.
+3. The first answer is the reply.
+4. The engine always returns a text. A handler that is listed after it does not run.
+
+A persona can also stream its reply. Then, when a handler raises an error after a part of its reply, the reply stops there. The engine does not add its line.
+
+## What the engine receives
+
+The persona passes the messages, the session ID, the language and the unit system. The engine reads only the language. The language is the language of the request, or the language of the session.
+
+## A missing plugin
+
+When `handlers` names a plugin that is not installed, the persona does not load. `ovos-persona` writes the error to its log.
+
+---
+
+[← Prev](index.md) · [Home](index.md) · [Next →](languages.md)

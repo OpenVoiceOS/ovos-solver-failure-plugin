@@ -1,41 +1,82 @@
-# <img src='https://raw.githack.com/FortAwesome/Font-Awesome/master/svgs/solid/robot.svg' card_color='#40DBB0' width='50' height='50' style='vertical-align:bottom'/> ovos-solver-failure-plugin
+# ovos-solver-failure-plugin
 
-A chat engine plugin for OpenVoiceOS personas that never answers the question. It always returns a canned line, so it works as the last link of a persona chain when every other handler declines. Registered as `ovos-solver-failure-plugin` in the `opm.agents.chat` entry-point group.
+<!-- agent-hint
+covers: what the plugin does, install, the persona file that selects it, one Python example
+source: ovos_solver_failure_plugin/__init__.py, ovos_solver_failure_plugin/locale/, pyproject.toml
+generated: no
+verify: python3 docs/check_examples.py
+see: docs/index.md
+-->
+
+This [OpenVoiceOS](https://github.com/OpenVoiceOS) plugin is a chat engine for personas. It answers no question: it replies with a fixed line that says there is no brain. Put it last in the handler list of a persona, so that the persona replies when the handlers before it give no answer.
+
+The plugin registers `ovos-solver-failure-plugin` in the `opm.agents.chat` entry point group.
 
 ## Install
 
 ```bash
-pip install ovos-solver-failure-plugin
+uv pip install --prerelease=allow "ovos-solver-failure-plugin>=1.0.0a1" "ovos-persona>=0.8.0a1"
 ```
 
-## Usage
+The command allows prereleases because the chat engine class of this plugin is in prereleases only. `ovos-persona` loads chat engines from version 0.8.0a1.
 
-In a persona file, list it last:
+Run the command in the environment that runs OpenVoiceOS, then restart OpenVoiceOS.
+
+## Configuration
+
+The plugin has no config keys and needs no `mycroft.conf` section. A persona file selects it. This example is the file `~/.config/ovos_persona/oldschool.json`:
 
 ```json
-{"name": "OldSchoolBot", "solvers": ["ovos-solver-rivescript-plugin", "ovos-solver-failure-plugin"]}
+{
+  "name": "OldSchoolBot",
+  "handlers": ["ovos-chat-openai-plugin", "ovos-solver-failure-plugin"],
+  "ovos-chat-openai-plugin": {"key": "sk-..."}
+}
 ```
 
-Directly:
+| Key in the persona file | Effect |
+|---|---|
+| `name` | The name of the persona |
+| `handlers` | The plugins that the persona tries, in order. Put `ovos-solver-failure-plugin` last |
+| `ovos-chat-openai-plugin` | The config of the first handler. `ovos-persona` installs that plugin |
+
+[Use in a persona](docs/persona.md) shows how the persona walks the list.
+
+## Example
 
 ```python
-from ovos_plugin_manager.templates.agents import AgentMessage, MessageRole
 from ovos_solver_failure_plugin import FailureChatEngine
 
 engine = FailureChatEngine()
-reply = engine.continue_chat([AgentMessage(MessageRole.USER, "hello")], lang="en-US")
-print(reply.content)
-# 404 brain not found
+print(engine.get_response("what is the weather", lang="en-US"))
 ```
 
-The plugin ships lines for `en-US`, `da-DK`, `fr-FR`, and `sv-SE` in `locale/<lang>/no_brain.dialog`. The `lang` argument picks the closest shipped language (`en-us` and `en-GB` both resolve to `en-US`). If no shipped language is close enough, the reply is `404`.
+The script prints one of these lines, picked at random:
+
+<!-- dialog: en-US -->
+```text
+404 brain not found
+please install a brain before asking me questions
+critical error, brain not available
+```
+
+Pass `lang` in each call. Without `lang`, the reply is `404`.
+
+The plugin has lines for `fr-FR`, `da-DK`, `kab`, `en-US` and `sv-SE`. See [Languages](docs/languages.md).
+
+## Documentation
+
+| Page | What you get there |
+|---|---|
+| [Use in a persona](docs/persona.md) | The persona file, the handler order and the cases that reach this engine |
+| [Languages](docs/languages.md) | The shipped lines and how `lang` selects them |
+| [Use from Python](docs/python.md) | The class, its methods and its entry point |
+| [OVOS technical manual: personas](https://openvoiceos.github.io/beta-technical-manual/personas/) | Personas and the persona pipeline in OpenVoiceOS |
 
 ## Related projects
 
-- [OpenVoiceOS/ovos-persona](https://github.com/OpenVoiceOS/ovos-persona): chains handlers, including this one, to answer user queries.
-- [OpenVoiceOS/ovos-solver-BM25-plugin](https://github.com/OpenVoiceOS/ovos-solver-BM25-plugin): a sibling question solver plugin.
-- [OpenVoiceOS/ovos-ddg-solver-plugin](https://github.com/OpenVoiceOS/ovos-ddg-solver-plugin): a sibling question solver plugin backed by DuckDuckGo.
+- [ovos-persona](https://github.com/OpenVoiceOS/ovos-persona) runs the handlers of a persona, this engine included.
 
 ## License
 
-MIT
+The [LICENSE](LICENSE) file holds the Apache License 2.0. The package metadata in `pyproject.toml` declares MIT.
