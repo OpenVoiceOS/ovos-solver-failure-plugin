@@ -42,7 +42,7 @@ flowchart TD
 In OpenVoiceOS, the persona pipeline streams the reply. Two cases do not reach the engine when a persona streams:
 
 - A handler raises an error after a part of its reply. The reply stops there.
-- A chat engine streams an empty text. The persona takes the empty text as the answer, and speaks its own error message. A chat engine that keeps the `stream_sentences` method of `ChatEngine` does this when its reply is empty.
+- A chat engine streams an empty text. The persona takes the empty text as the answer, and speaks its own error message ([ovos-persona#312](https://github.com/OpenVoiceOS/ovos-persona/issues/312)). A chat engine that keeps the `stream_sentences` method of `ChatEngine` does this when its reply is empty.
 
 ## What the engine receives
 

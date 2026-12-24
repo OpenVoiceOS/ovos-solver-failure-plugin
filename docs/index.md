@@ -8,7 +8,7 @@ verify: python3 docs/check_examples.py
 see: README.md
 -->
 
-Give a persona a last handler that always replies, so that it does not stay silent.
+End a persona with a handler that always returns a line. When the handlers before it give no answer, the persona says that it has no brain.
 
 The plugin ships reply lines in 5 languages.
 
