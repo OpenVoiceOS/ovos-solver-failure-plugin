@@ -35,11 +35,14 @@ flowchart TD
 ```
 
 1. The persona tries the plugins of `handlers` in the order of the list. The key `solvers` is an alias of `handlers`.
-2. When a handler gives no answer or raises an error, the persona tries the next one.
+2. When a handler gives no answer or raises an error, the persona tries the next one, with the two exceptions below the list.
 3. The first answer is the reply.
 4. The engine always returns a text. A handler that is listed after it does not run.
 
-A persona can also stream its reply. Then, when a handler raises an error after a part of its reply, the reply stops there. The engine does not add its line.
+In OpenVoiceOS, the persona pipeline streams the reply. Two cases do not reach the engine when a persona streams:
+
+- A handler raises an error after a part of its reply. The reply stops there.
+- A chat engine streams an empty text. The persona takes the empty text as the answer, and speaks its own error message. A chat engine that keeps the `stream_sentences` method of `ChatEngine` does this when its reply is empty.
 
 ## What the engine receives
 
