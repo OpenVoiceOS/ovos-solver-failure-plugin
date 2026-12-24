@@ -20,7 +20,9 @@ This page shows how to put the engine at the end of a persona, and when the pers
 }
 ```
 
-Save the file in `~/.config/ovos_persona/` with a name that ends in `.json`. To read persona files from another folder, set `personas_path` under `intents.persona` in `mycroft.conf`.
+Save the file in `~/.config/ovos_persona/` with a name that ends in `.json`. To read persona files from another folder, set `personas_path` under `intents.ovos-persona-pipeline-plugin` in `mycroft.conf`. Write the full path, because `~` does not expand ([ovos-persona#270](https://github.com/OpenVoiceOS/ovos-persona/issues/270)).
+
+In OpenVoiceOS, a persona replies only when the persona pipeline sends it an utterance. The default pipeline does not have this pipeline. The [Quickstart](index.md#quickstart) shows one setup. The manual page [Persona Pipeline](https://openvoiceos.github.io/beta-technical-manual/persona-pipeline/) describes the other setups.
 
 ## How the persona reaches the engine
 

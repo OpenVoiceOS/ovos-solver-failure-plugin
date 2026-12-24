@@ -41,7 +41,7 @@ python3 docs/check_examples.py
 - The engine is a `ChatEngine` (`test/test_failure.py`).
 - A call with no language, or with a language that no folder covers, gets `404` (`test/test_failure.py`).
 - Blank lines and `#` lines of a dialog file are not replies (`test/test_failure.py`).
-- `.github/workflows/locale-check.yml` checks the files in `ovos_solver_failure_plugin/locale`.
+- `.github/workflows/locale-check.yml` checks that the package build includes the files of `ovos_solver_failure_plugin/locale`.
 - `.github/workflows/opm-check.yml` checks the plugin entry point.
 
 ## Other rules

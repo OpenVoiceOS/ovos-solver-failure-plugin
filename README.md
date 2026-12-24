@@ -24,7 +24,7 @@ Run the command in the environment that runs OpenVoiceOS, then restart OpenVoice
 
 ## Configuration
 
-The plugin has no config keys and needs no `mycroft.conf` section. A persona file selects it. This example is the file `~/.config/ovos_persona/oldschool.json`:
+The plugin has no config keys. A persona file selects it. This example is the file `~/.config/ovos_persona/oldschool.json`:
 
 ```json
 {
@@ -41,6 +41,8 @@ The plugin has no config keys and needs no `mycroft.conf` section. A persona fil
 | `ovos-chat-openai-plugin` | The config of the first handler. `ovos-persona` installs that plugin |
 
 [Use in a persona](docs/persona.md) shows how the persona walks the list.
+
+The persona file is not sufficient for voice use. The default OpenVoiceOS pipeline does not have the persona pipeline. Do the `mycroft.conf` steps of the [Quickstart](docs/index.md#quickstart).
 
 ## Example
 
