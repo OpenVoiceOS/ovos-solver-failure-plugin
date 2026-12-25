@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.1a3](https://github.com/OpenVoiceOS/ovos-solver-failure-plugin/tree/1.0.1a3) (2026-12-25)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-solver-failure-plugin/compare/1.0.1a2...1.0.1a3)
+
+**Merged pull requests:**
+
+- docs: rewrite the README and add a docs folder [\#32](https://github.com/OpenVoiceOS/ovos-solver-failure-plugin/pull/32) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.0.1a2](https://github.com/OpenVoiceOS/ovos-solver-failure-plugin/tree/1.0.1a2) (2026-10-28)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-solver-failure-plugin/compare/1.0.1a1...1.0.1a2)
